@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Center</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            color: #333;
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            header h1 {
+                color: #f39c12;
+            }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+            nav ul li {
+                margin: 0 15px;
+            }
+
+                nav ul li a {
+                    text-decoration: none;
+                    color: white;
+                    font-weight: bold;
+                }
+
+                    nav ul li a:hover {
+                        color: #f39c12;
+                    }
+
+        .banner {
+            background: url('https://images.unsplash.com/photo-1558611848-73f7eb4001a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center/cover;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+            .banner h2 {
+                font-size: 3rem;
+                background: rgba(0,0,0,0.6);
+                padding: 20px;
+                border-radius: 10px;
+            }
+
+        section {
+            padding: 50px;
+            text-align: center;
+        }
+
+            section h2 {
+                margin-bottom: 20px;
+                color: #f39c12;
+                font-size: 2rem;
+            }
+
+        .services, .trainers, .pricing {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+            }
+
+            .card img {
+                width: 100%;
+                border-radius: 10px;
+            }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 10px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #f39c12;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+            .btn:hover {
+                background: #e67e22;
+            }
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+        }
+
+            .modal-content h3 {
+                margin-bottom: 15px;
+                color: #f39c12;
+            }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 5px;
+                font-weight: bold;
+            }
+
+            .form-group input {
+                width: 100%;
+                padding: 8px;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+            }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🏋️ Gym Center</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Trang chủ</a></li>
+                <li><a href="#services">Dịch vụ</a></li>
+                <li><a href="#trainers">HLV</a></li>
+                <li><a href="#pricing">Bảng giá</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="banner">
+        <h2>Rèn luyện sức khỏe – Xây dựng vóc dáng</h2>
+    </div>
+
+    <section id="services">
+        <h2>Dịch vụ của chúng tôi</h2>
+        <div class="services">
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/de/12/d8/de12d8dceb79eed28c6fa499cdc486f1.jpg" alt="">
+                <h3>Tập Gym</h3>
+                <p>Trang thiết bị hiện đại, không gian thoải mái.</p>
+            </div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/3f/aa/ba/3faaba21c1358a7978729509c09251ac.jpg" alt="">
+                <h3>Yoga</h3>
+                <p>Giúp bạn thư giãn, cân bằng cơ thể và tinh thần.</p>
+            </div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/3d/09/e8/3d09e872f58db18574d035f9f9e4133e.jpg" alt="">
+                <h3>Boxing</h3>
+                <p>Rèn luyện sức mạnh và sự linh hoạt.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="trainers">
+        <h2>Huấn luyện viên</h2>
+        <div class="trainers">
+            <div class="card">
+                <img src="https://nguoinoitieng.tv/images/nnt/104/0/bhxh.jpg" alt="">
+                <h3>HLV Nam</h3>
+                <p>Chuyên môn về tăng cơ – giảm mỡ.</p>
+            </div>
+            <div class="card">
+                <img src="https://img.goodfon.com/original/4272x2848/0/b4/fitness-girl-abs-blonde.jpg" alt="">
+                <h3>HLV Nữ</h3>
+                <p>Kinh nghiệm dày dặn về Yoga & Body Shaping.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <h2>Bảng giá</h2>
+        <div class="pricing">
+            <div class="card">
+                <h3>Gói Cơ Bản</h3>
+                <p class="price">500K / tháng</p>
+                <p>Tập Gym tự do</p>
+                <p>Sử dụng toàn bộ máy</p>
+                <button class="btn" onclick="openModal('Gói Cơ Bản')">Đăng ký</button>
+            </div>
+            <div class="card">
+                <h3>Gói Nâng Cao</h3>
+                <p class="price">900K / tháng</p>
+                <p>Gym + Yoga</p>
+                <p>1 buổi PT / tuần</p>
+                <button class="btn" onclick="openModal('Gói Nâng Cao')">Đăng ký</button>
+            </div>
+            <div class="card">
+                <h3>Gói VIP</h3>
+                <p class="price">1.500K / tháng</p>
+                <p>Tất cả dịch vụ</p>
+                <p>PT riêng kèm</p>
+                <button class="btn" onclick="openModal('Gói VIP')">Đăng ký</button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p>📍 Địa chỉ: 123 Lý Thường Kiệt, TP.HCM</p>
+        <p>📞 Hotline: 0909 123 456</p>
+        <p>© 2025 Gym Center</p>
+    </footer>
+
+    <!-- Modal Thanh Toán -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 id="packageTitle">Thanh toán</h3>
+            <form>
+                <div class="form-group">
+                    <label>Họ và tên</label>
+                    <input type="text" placeholder="Nhập họ tên" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Nhập email" required>
+                </div>
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+                    <input type="text" placeholder="Nhập số điện thoại" required>
+                </div>
+                <button type="submit" class="btn">Xác nhận</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+  function openModal(packageName) {
+    document.getElementById('paymentModal').style.display = 'flex';
+    document.getElementById('packageTitle').innerText = "Thanh toán: " + packageName;
+  }
+  function closeModal() {
+    document.getElementById('paymentModal').style.display = 'none';
+  }
+  // đóng modal khi click ngoài
+  window.onclick = function(event) {
+    let modal = document.getElementById('paymentModal');
+    if (event.target == modal) {
+      closeModal();
+    }
+  }
+    </script>
+
+</body>
+</html>

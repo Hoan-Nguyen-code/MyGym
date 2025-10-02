@@ -1,0 +1,24 @@
+﻿@{
+    ViewBag.Title = "Thanh toán";
+}
+
+<h2>Thanh toán gói: @ViewBag.GoiTap</h2>
+
+<form>
+    <div class="form-group">
+        <label>Họ và tên</label>
+        <input type="text" class="form-control" placeholder="Nhập họ tên" required />
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <input type="email" class="form-control" placeholder="Nhập email" required />
+    </div>
+
+    <div class="form-group">
+        <label>Số điện thoại</label>
+        <input type="text" class="form-control" placeholder="Nhập số điện thoại" required />
+    </div>
+
+    <button type="submit" class="btn btn-success">Xác nhận</button>
+</form>
